@@ -1,0 +1,397 @@
+{
+  "info": {
+    "_postman_id": "e12e7344-5f33-4e52-a3f6-bba9a3455a05",
+    "name": "Teste Sustentação API - Regras de Negócio (Legado vs RFC)",
+    "description": "Validação das regras de Inclusão, Remoção e Bad Request conforme ticket.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40469810"
+  },
+  "item": [
+    {
+      "name": "1. [LEGADO]",
+      "item": [
+        {
+          "name": "1.1 [PATCH] Inclusão (Op 1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Deve retornar sucesso na inclusão (200, 201 ou 204)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "ApiKey {{ApiKey_L}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"transportadoraId\": \"{{transportadoraId_Legado}}\",\n    \"transportadoraDocumento\": \"\",\n    \"caracteristicaId\": \"{{caracteristicaId_Legado}}\",\n    \"caracteristicaDescricao\": \"\",\n    \"tipoApiOperacao\": 1\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://app-sustentacao-public-api-ffy-legacy.azurewebsites.net/api/configuracao-oferecimento/{{comportamentoId_Legado}}/transportadoras",
+              "protocol": "https",
+              "host": [
+                "app-sustentacao-public-api-ffy-legacy",
+                "azurewebsites",
+                "net"
+              ],
+              "path": [
+                "api",
+                "configuracao-oferecimento",
+                "{{comportamentoId_Legado}}",
+                "transportadoras"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.2 [PATCH] Remoção (Op 2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Deve retornar sucesso na remoção (200, 201 ou 204)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "ApiKey {{ApiKey_L}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"transportadoraId\": \"{{transportadoraId_Legado}}\",\n    \"transportadoraDocumento\": \"\",\n    \"caracteristicaId\": \"{{caracteristicaId_Legado}}\",\n    \"caracteristicaDescricao\": \"\",\n    \"tipoApiOperacao\": 2\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://app-sustentacao-public-api-ffy-legacy.azurewebsites.net/api/configuracao-oferecimento/{{comportamentoId_Legado}}/transportadoras",
+              "protocol": "https",
+              "host": [
+                "app-sustentacao-public-api-ffy-legacy",
+                "azurewebsites",
+                "net"
+              ],
+              "path": [
+                "api",
+                "configuracao-oferecimento",
+                "{{comportamentoId_Legado}}",
+                "transportadoras"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.3 [PATCH] Erro - Sem Transportadora",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Deve bloquear e retornar 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "ApiKey {{ApiKey_L}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"transportadoraId\": \"\",\n    \"transportadoraDocumento\": null,\n    \"caracteristicaId\": \"{{caracteristicaId_Legado}}\",\n    \"caracteristicaDescricao\": null,\n    \"tipoApiOperacao\": 1\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://app-sustentacao-public-api-ffy-legacy.azurewebsites.net/api/configuracao-oferecimento/{{comportamentoId_Legado}}/transportadoras",
+              "protocol": "https",
+              "host": [
+                "app-sustentacao-public-api-ffy-legacy",
+                "azurewebsites",
+                "net"
+              ],
+              "path": [
+                "api",
+                "configuracao-oferecimento",
+                "{{comportamentoId_Legado}}",
+                "transportadoras"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. [RFC]",
+      "item": [
+        {
+          "name": "2.1 [PATCH] Inclusão (Op 1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Deve retornar sucesso na inclusão (200, 201 ou 204)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "ApiKey {{ApiKey_1}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"transportadoraId\": \"{{transportadoraId_RFC}}\",\n    \"transportadoraDocumento\": \"\",\n    \"caracteristicaId\": \"{{caracteristicaId_RFC}}\",\n    \"caracteristicaDescricao\": \"\",\n    \"tipoApiOperacao\": 1\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://app-sustentacao-public-api-ffy.azurewebsites.net/api/configuracao-oferecimento/{{comportamentoId_RFC}}/transportadoras",
+              "protocol": "https",
+              "host": [
+                "app-sustentacao-public-api-ffy",
+                "azurewebsites",
+                "net"
+              ],
+              "path": [
+                "api",
+                "configuracao-oferecimento",
+                "{{comportamentoId_RFC}}",
+                "transportadoras"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.2 [PATCH] Remoção (Op 2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Deve retornar sucesso na remoção (200, 201 ou 204)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "ApiKey {{ApiKey_1}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"transportadoraId\": \"{{transportadoraId_RFC}}\",\n    \"transportadoraDocumento\": \"\",\n    \"caracteristicaId\": \"{{caracteristicaId_RFC}}\",\n    \"caracteristicaDescricao\": \"\",\n    \"tipoApiOperacao\": 2\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://app-sustentacao-public-api-ffy.azurewebsites.net/api/configuracao-oferecimento/{{comportamentoId_RFC}}/transportadoras",
+              "protocol": "https",
+              "host": [
+                "app-sustentacao-public-api-ffy",
+                "azurewebsites",
+                "net"
+              ],
+              "path": [
+                "api",
+                "configuracao-oferecimento",
+                "{{comportamentoId_RFC}}",
+                "transportadoras"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.3 [PATCH] Erro - Sem Transportadora",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Deve bloquear e retornar 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "ApiKey {{ApiKey_1}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"transportadoraId\": \"\",\n    \"transportadoraDocumento\": \"\",\n    \"caracteristicaId\": \"{{caracteristicaId_RFC}}\",\n    \"caracteristicaDescricao\": \"\",\n    \"tipoApiOperacao\": 1\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://app-sustentacao-public-api-ffy.azurewebsites.net/api/configuracao-oferecimento/{{comportamentoId_RFC}}/transportadoras",
+              "protocol": "https",
+              "host": [
+                "app-sustentacao-public-api-ffy",
+                "azurewebsites",
+                "net"
+              ],
+              "path": [
+                "api",
+                "configuracao-oferecimento",
+                "{{comportamentoId_RFC}}",
+                "transportadoras"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "comportamentoId_Legado",
+      "value": "ID_AQUI"
+    },
+    {
+      "key": "transportadoraId_Legado",
+      "value": "ID_AQUI"
+    },
+    {
+      "key": "caracteristicaId_Legado",
+      "value": "ID_AQUI"
+    },
+    {
+      "key": "comportamentoId_RFC",
+      "value": "ID_AQUI"
+    },
+    {
+      "key": "transportadoraId_RFC",
+      "value": "ID_AQUI"
+    },
+    {
+      "key": "caracteristicaId_RFC",
+      "value": "ID_AQUI"
+    },
+    {
+      "key": "ApiKey_1",
+      "value": ""
+    },
+    {
+      "key": "ApiKey_L",
+      "value": ""
+    }
+  ]
+}
